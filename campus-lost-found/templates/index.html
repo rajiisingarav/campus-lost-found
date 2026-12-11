@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Lost something on campus?</h1><p>Report it, search what others have found, and claim what is yours.</p>
+<form action="/items" class="search"><input name="q" placeholder="Try “calculator” or “library”" aria-label="Search items"><button>Search</button></form>
+<p><a class="btn" href="/report/lost">I lost an item</a> <a class="btn alt" href="/report/found">I found an item</a></p></section>
+<p class="stats"><span><b>{{stats.lost}}</b> still missing</span><span><b>{{stats.found}}</b> waiting for owners</span><span><b>{{stats.returned}}</b> returned</span></p>
+<h2>Recent reports</h2>{% include "_cards.html" %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Admin dashboard</h1>
+<p class="stats"><span><b>{{users|length}}</b> users</span><span><b>{{items|length}}</b> items</span><span><b>{{claims|selectattr('status','equalto','pending')|list|length}}</b> pending claims</span></p>
+<h2>Claim requests</h2><div class="scroll"><table><tr><th>Item<th>Student<th>Proof<th>Status<th></tr>
+{% for c in claims %}<tr><td><a href="/item/{{c.item_id}}">{{c.title}}</a><td>{{c.name}}<br>{{c.email}}<td>{{c.message}}<td>{{c.status}}<td>
+{% if c.status=='pending' %}{% for d,l in [('approved','Approve'),('rejected','Reject')] %}<form method="post" action="/admin/claim/{{c.id}}/{{d}}"><input type="hidden" name="csrf" value="{{csrf}}"><button>{{l}}</button></form>{% endfor %}{% endif %}</tr>{% endfor %}</table></div>
+<h2>Items</h2><div class="scroll"><table>{% for i in items %}<tr><td><a href="/item/{{i.id}}">{{i.title}}</a><td>{{i.kind}}<td>{{i.status}}<td>
+<form method="post" action="/item/{{i.id}}/delete" data-confirm="Delete this item and its claims?"><input type="hidden" name="csrf" value="{{csrf}}"><button>Delete</button></form></tr>{% endfor %}</table></div>
+<h2>Users</h2><ul>{% for u in users %}<li>{{u.name}}, {{u.email}}{{' (admin)' if u.is_admin}}</li>{% endfor %}</ul>{% endblock %}

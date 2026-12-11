@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>My claims</h1><ul>{% for c in claims %}<li><a href="/item/{{c.item_id}}">{{c.title}}</a>: {{c.status}}</li>{% else %}<li>No claims yet.</li>{% endfor %}</ul>
+<h2>My reports</h2>{% include "_cards.html" %}{% endblock %}

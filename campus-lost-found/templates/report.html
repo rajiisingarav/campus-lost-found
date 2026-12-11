@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<form method="post" enctype="multipart/form-data" class="panel"><h1>Report a {{kind}} item</h1>
+<input type="hidden" name="csrf" value="{{csrf}}"><label>Item name<input name="title" required maxlength="80" value="{{request.form.title}}"></label>
+<label>Category<select name="category">{% for c in categories %}<option {{'selected' if request.form.category==c}}>{{c}}</option>{% endfor %}</select></label>
+<label>Where was it {{kind}}?<input name="location" required value="{{request.form.location}}"></label>
+<label>Date<input type="date" name="event_date" max="{{today}}" required value="{{request.form.event_date}}"></label>
+<label>Description<textarea name="description" required>{{request.form.description}}</textarea></label>
+<label>Contact (phone or email)<input name="contact" required value="{{request.form.contact or g.user.email}}"></label>
+<label>Photo (optional, up to 4 MB)<input type="file" name="image" id="image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+<img id="preview" hidden alt="Selected photo preview"><button>Publish report</button></form>{% endblock %}

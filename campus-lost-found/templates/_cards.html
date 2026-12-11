@@ -1,0 +1,4 @@
+<div class="grid">{% for i in items %}<a class="tag {{i.kind}}" href="/item/{{i.id}}">
+{% if i.image %}<img src="{{url_for('static',filename='uploads/'+i.image)}}" alt="{{i.title}}">{% else %}<div class="noimg">No photo</div>{% endif %}
+<b class="badge">{{i.kind|title}}{% if i.status=='returned' %}, returned{% endif %}</b><h3>{{i.title}}</h3><p>{{i.location}}<br>{{i.event_date}}</p></a>
+{% else %}<p>No items match. Try fewer filters or report one.</p>{% endfor %}</div>

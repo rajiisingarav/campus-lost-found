@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<article class="panel wide">
+{% if item.image %}<img src="{{url_for('static',filename='uploads/'+item.image)}}" alt="{{item.title}}">{% endif %}
+<h1>{{item.title}}</h1><p><b>{{item.kind|title}}</b> at {{item.location}} on {{item.event_date}}. Status: {{item.status}}.</p>
+<p>{{item.description}}</p><p>Category: {{item.category}}. Reported by {{item.reporter}}.</p>
+<p>Contact: {% if show_contact %}{{item.contact}}{% elif g.user %}shown after your claim is approved{% else %}log in to continue{% endif %}</p>
+{% if claim %}<p class="flash">Your claim is {{claim.status}}.</p>
+{% elif item.kind=='found' and item.status=='open' %}{% if not g.user %}<a class="btn" href="/login">Log in to claim</a>
+{% elif g.user.id!=item.user_id %}<form method="post" action="/item/{{item.id}}/claim"><input type="hidden" name="csrf" value="{{csrf}}">
+<label>How can you prove it is yours?<textarea name="message" required minlength="10"></textarea></label><button>Send claim request</button></form>{% endif %}{% endif %}
+{% if g.user and item.status=='open' and (g.user.id==item.user_id or g.user.is_admin) %}<form method="post" action="/item/{{item.id}}/returned" data-confirm="Mark this item as returned?">
+<input type="hidden" name="csrf" value="{{csrf}}"><button>Mark as returned</button></form>{% endif %}</article>{% endblock %}

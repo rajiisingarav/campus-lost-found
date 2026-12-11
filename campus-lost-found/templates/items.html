@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>Browse items</h1><form class="search">
+<input name="q" value="{{request.args.q}}" placeholder="Search name, place, details" aria-label="Search">
+{% for name,label,opts in [('kind','Lost and found',['lost','found']),('category','All categories',categories),('status','Any status',['open','returned'])] %}
+<select name="{{name}}" aria-label="{{name}}"><option value="">{{label}}</option>{% for o in opts %}<option value="{{o}}" {{'selected' if request.args.get(name)==o}}>{{o}}</option>{% endfor %}</select>{% endfor %}
+<button>Apply</button><a href="/items">Clear</a></form>{% include "_cards.html" %}{% endblock %}
